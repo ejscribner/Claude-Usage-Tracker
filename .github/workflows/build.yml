@@ -77,7 +77,8 @@ jobs:
       - name: Create App Bundle Artifact
         run: |
           mkdir -p artifacts
-          cp -R "build/Build/Products/Release/Claude Usage.app" artifacts/
+          # ditto keeps the symlinks and executable bits that upload-artifact drops
+          ditto -c -k --sequesterRsrc --keepParent "build/Build/Products/Release/Claude Usage.app" artifacts/Claude-Usage.zip
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
