@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build-and-test:
     name: Build and Test
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 20
 
     # CI builds use no code signing (faster, sufficient for testing)
